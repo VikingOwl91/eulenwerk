@@ -1,0 +1,19 @@
+# /etc/caddy/sites-enabled/eulenwerk.caddy (root:root, 0644)
+# Statische Auslieferung von Eulenwerk ohne Zugriffslogs.
+
+eulenwerk.nachtigall.dev {
+	import security_headers
+
+	log {
+		output discard
+	}
+
+	root * /srv/services/eulenwerk/current
+	encode zstd gzip
+
+	@wasm path *.wasm
+	header @wasm Content-Type application/wasm
+
+	header Cache-Control "no-cache"
+	file_server
+}

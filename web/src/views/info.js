@@ -88,7 +88,7 @@ function renderDatenschutz(root) {
       );
       c.appendChild(
         para(
-          'Hosting & Server-Logfiles: Die Anwendung wird unter eulenwerk.nachtigall.dev auf einem VPS bei itsh.dev betrieben. Beim Aufruf der Seite werden technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, angeforderte Datei, User-Agent) in Server-Protokollen verarbeitet, um Auslieferung und Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).'
+          'Hosting & Protokollierung: Die Anwendung wird unter eulenwerk.nachtigall.dev auf einem VPS bei itsh.dev ausgeliefert. Für diesen Dienst ist die Webserver-Zugriffsprotokollierung deaktiviert; es werden keine Zugriffslogs oder IP-Adressen auf dem Server gespeichert.'
         )
       );
       c.appendChild(
