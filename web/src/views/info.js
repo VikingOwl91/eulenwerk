@@ -1,9 +1,11 @@
 const REPO_URL = 'https://github.com/VikingOwl91/eulenwerk';
 
-function card(title, buildFn) {
+function card(id, title, buildFn) {
   const sec = document.createElement('section');
   sec.className = 'card';
+  sec.setAttribute('aria-labelledby', id);
   const h = document.createElement('h2');
+  h.id = id;
   h.textContent = title;
   sec.appendChild(h);
   buildFn(sec);
@@ -18,7 +20,7 @@ function para(text) {
 
 function renderAbout(root) {
   root.appendChild(
-    card('Über Eulenwerk', (c) => {
+    card('info-about-h', 'Über Eulenwerk', (c) => {
       c.appendChild(
         para(
           'Eulenwerk ist ein früher Prototyp einer freien, browserbasierten Lern-Workbench für bildungsorientierte Programmiersprachen. Der Code läuft lokal im Browser über WebAssembly, ohne Server-Konto und ohne Installation.'
@@ -44,7 +46,7 @@ function renderAbout(root) {
 
 function renderImpressum(root) {
   root.appendChild(
-    card('Impressum', (c) => {
+    card('info-impressum-h', 'Impressum', (c) => {
       const pre = document.createElement('pre');
       pre.className = 'legal-block';
       pre.textContent = [
@@ -68,7 +70,7 @@ function renderImpressum(root) {
 
 function renderDatenschutz(root) {
   root.appendChild(
-    card('Datenschutzhinweise', (c) => {
+    card('info-privacy-h', 'Datenschutzhinweise', (c) => {
       c.appendChild(
         para(
           'Verantwortlicher: Christian Nachtigall, Karwendelstr. 21, 82061 Neuried, Germany, E-Mail: contact@nachtigall.dev.'
@@ -114,12 +116,15 @@ export function createInfoView(rootEl, { setStatus }) {
       wrap.appendChild(back);
 
       if (page === 'about') {
+        document.title = 'Über | Eulenwerk';
         renderAbout(wrap);
         setStatus('Über Eulenwerk.');
       } else if (page === 'impressum') {
+        document.title = 'Impressum | Eulenwerk';
         renderImpressum(wrap);
         setStatus('Impressum.');
       } else {
+        document.title = 'Datenschutz | Eulenwerk';
         renderDatenschutz(wrap);
         setStatus('Datenschutzhinweise.');
       }

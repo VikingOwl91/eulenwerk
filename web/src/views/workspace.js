@@ -84,6 +84,7 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
       rafId = 0;
     }
     el.run.textContent = 'Start';
+    el.run.setAttribute('aria-pressed', 'false');
   }
 
   function closeSession() {
@@ -346,6 +347,7 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
       playing = true;
       lastTickAt = 0;
       el.run.textContent = 'Pause';
+      el.run.setAttribute('aria-pressed', 'true');
       rafId = requestAnimationFrame(tick);
     } catch (err) {
       setStatus(err.message, true);
@@ -380,6 +382,8 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
     acItems = [];
     el.acPopup.hidden = true;
     el.acPopup.replaceChildren();
+    el.editor.setAttribute('aria-expanded', 'false');
+    el.editor.removeAttribute('aria-activedescendant');
   }
 
   function insertCompletion(item) {
@@ -401,6 +405,7 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
     el.acPopup.replaceChildren();
     acItems.forEach((item, idx) => {
       const li = document.createElement('li');
+      li.id = `ac-opt-${idx}`;
       li.role = 'option';
       li.setAttribute('aria-selected', String(idx === acIndex));
       const left = document.createElement('span');
@@ -416,6 +421,8 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
       el.acPopup.appendChild(li);
     });
     el.acPopup.hidden = false;
+    el.editor.setAttribute('aria-expanded', 'true');
+    el.editor.setAttribute('aria-activedescendant', `ac-opt-${acIndex}`);
   }
 
   function triggerAutocomplete(explicit = false) {
@@ -617,6 +624,7 @@ export function createWorkspaceView(rootEl, { controlsEl, providers, setStatus }
         return;
       }
       project = loaded;
+      document.title = `${project.name} | Eulenwerk`;
       controlsEl.hidden = false;
       rootEl.hidden = false;
       el.titleBtn.textContent = project.name;

@@ -11,7 +11,7 @@
 
   <header class="topbar" role="banner">
     <div class="brand">
-      <a href="#/" class="brand-link">Eulenwerk</a>
+      <h1 class="brand-title"><a href="#/" class="brand-link">Eulenwerk</a></h1>
       <span class="tag">Prototyp</span>
       <span class="tag">GPLv3+</span>
     </div>
@@ -26,7 +26,7 @@
       </div>
 
       <div class="group" role="group" aria-label="Ausführung">
-        <button id="run" type="button" class="primary">Start</button>
+        <button id="run" type="button" class="primary" aria-pressed="false">Start</button>
         <button id="step" type="button">Schritt</button>
         <button id="reset" type="button">Zurücksetzen</button>
       </div>
@@ -52,7 +52,7 @@
 
   <p id="status" class="statusline" role="status" aria-live="polite">Lade Eulenwerk ...</p>
 
-  <div id="main-content">
+  <div id="main-content" tabindex="-1">
     <section id="view-home" class="home" hidden aria-label="Startseite"></section>
     <section id="view-info" class="home" hidden aria-label="Informationen"></section>
 
@@ -62,7 +62,8 @@
         <div class="editor-wrap">
           <div id="gutter" class="gutter" aria-hidden="true"></div>
           <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
-            aria-describedby="editor-hint" aria-autocomplete="list"></textarea>
+            aria-describedby="editor-hint" aria-autocomplete="list" aria-controls="ac-popup"
+            aria-expanded="false"></textarea>
           <ul id="ac-popup" class="ac-popup" role="listbox" aria-label="Vorschläge" hidden></ul>
         </div>
         <p id="editor-hint" class="hint">Strg+Enter startet, Strg+Leertaste vervollständigt. Esc und Tab verlässt den Editor.</p>

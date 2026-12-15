@@ -192,9 +192,11 @@ export function createHomeView(rootEl, { providers, setStatus }) {
     // Karte 3: Gespeicherte Projekte im Browser
     const projCard = document.createElement('section');
     projCard.className = 'card';
+    projCard.setAttribute('aria-labelledby', 'home-projects-h');
     const projHead = document.createElement('div');
     projHead.className = 'form-row';
     const projH = document.createElement('h2');
+    projH.id = 'home-projects-h';
     projH.textContent = `Meine Projekte (${projects.length})`;
     projH.style.margin = '0';
     projH.style.marginRight = 'auto';
@@ -292,7 +294,9 @@ export function createHomeView(rootEl, { providers, setStatus }) {
     if (starterEntries.length > 0) {
       const stCard = document.createElement('section');
       stCard.className = 'card';
+      stCard.setAttribute('aria-labelledby', 'home-starter-h');
       const stH = document.createElement('h2');
+      stH.id = 'home-starter-h';
       stH.textContent = 'Starterpaket (Clean-Room-Beispiele)';
       const stP = document.createElement('p');
       stP.textContent = 'Ein Klick legt eine eigene, editierbare Kopie in deinem Browser-Storage an.';
@@ -328,6 +332,7 @@ export function createHomeView(rootEl, { providers, setStatus }) {
 
   return {
     async show() {
+      document.title = 'Startseite | Eulenwerk';
       if (starterEntries.length === 0) await loadStarterManifest();
       rootEl.hidden = false;
       await render();
