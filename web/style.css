@@ -393,6 +393,37 @@ canvas:active { cursor: grabbing; }
 
 .empty { color: var(--muted); font-size: 0.9rem; }
 
+.info-wrap {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.info-wrap .card { width: 100%; }
+.legal-block {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--code-bg);
+  border-radius: 6px;
+  font: 0.9rem/1.5 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+.site-footer a { color: var(--accent); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
 @media (max-width: 1000px) {
   .layout { grid-template-columns: 1fr; min-height: 0; }
   .canvas-pane { order: -1; }
