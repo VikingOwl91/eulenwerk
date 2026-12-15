@@ -21,7 +21,7 @@ function renderAbout(root) {
     card('Über Eulenwerk', (c) => {
       c.appendChild(
         para(
-          'Eulenwerk ist eine freie, browserbasierte Lern-Workbench für bildungsorientierte Programmiersprachen. Der Code läuft lokal im Browser über WebAssembly, ohne Server-Konto und ohne Installation.'
+          'Eulenwerk ist ein früher Prototyp einer freien, browserbasierten Lern-Workbench für bildungsorientierte Programmiersprachen. Der Code läuft lokal im Browser über WebAssembly, ohne Server-Konto und ohne Installation.'
         )
       );
       c.appendChild(

@@ -1,5 +1,7 @@
 # Eulenwerk
 
+> **Status:** Früher Prototyp. Schnittstellen und Funktionen können sich noch ändern.
+
 Freie, browserbasierte Lern-Workbench für bildungsorientierte Programmiersprachen (Lizenz: `GPL-3.0-or-later`).
 
 **Repository:** https://github.com/VikingOwl91/eulenwerk
