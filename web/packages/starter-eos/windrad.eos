@@ -1,0 +1,29 @@
+// Ein Windrad mit vier Flügeln. Die Gruppe dreht sich um ihren Schwerpunkt.
+mast:Rechteck
+a,b,c,d:Dreieck
+rad:Gruppe
+nabe:Kreis
+
+mast.eckenSetzen(-3,0,3,-90)
+mast.füllfarbe := braun
+
+a.eckenSetzen(0,0,40,0,40,25)
+a.füllfarbe := rot
+b.eckenSetzen(0,0,0,40,-25,40)
+b.füllfarbe := gelb
+c.eckenSetzen(0,0,-40,0,-40,-25)
+c.füllfarbe := blau
+d.eckenSetzen(0,0,0,-40,25,-40)
+d.füllfarbe := hellgrün
+
+rad.schlucke(a)
+rad.schlucke(b)
+rad.schlucke(c)
+rad.schlucke(d)
+
+nabe.radius := 5
+nabe.füllfarbe := dunkelgrau
+
+wiederhole immer
+  rad.drehen(2)
+*wiederhole

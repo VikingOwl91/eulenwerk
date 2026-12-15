@@ -1,0 +1,14 @@
+{
+  "id": "starter-eos",
+  "name": "EOS 3 Starterpaket",
+  "version": "0.1.0",
+  "provider": "eos3",
+  "license": "MIT",
+  "description": "Vier eigene Beispielprogramme (Clean-Room, nicht aus EOS 1 oder EOS 2 übernommen).",
+  "entries": [
+    { "file": "auto.eos", "title": "Auto fährt über die Straße", "provider": "eos2" },
+    { "file": "stern_turtle.eos", "title": "Gefüllter Stern mit der Turtle", "provider": "eos2" },
+    { "file": "windrad.eos", "title": "Windrad aus einer Gruppe", "provider": "eos3" },
+    { "file": "klassik_v1.eos", "title": "Klassischer EOS-1-Stil (Haus)", "provider": "eos1" }
+  ]
+}

@@ -1,0 +1,13 @@
+[package]
+name = "wb-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "wb-cli"
+path = "src/main.rs"
+
+[dependencies]
+wb-core = { path = "../wb-core" }
+wb-registry = { path = "../wb-registry" }

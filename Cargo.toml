@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wb-core",
+    "crates/wb-registry",
+    "crates/wb-cli",
+    "crates/wb-wasm",
+    "providers/eos-lang",
+    "providers/eos",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

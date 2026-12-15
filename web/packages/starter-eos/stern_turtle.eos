@@ -1,0 +1,21 @@
+// Ein gefüllter Stern, danach dreht er sich ohne Ende.
+t:Turtle
+
+t.turtleSichtbar := falsch
+t.stiftAuf()
+t.zentrumSetzen(-45,-30)
+t.stiftAb()
+
+t.farbe := dunkelrot
+t.linienstärke := 2
+t.füllfarbe := gold
+t.füllart := ausgemalt
+wiederhole 5 mal
+  t.vor(90)
+  t.linksDrehen(144)
+*wiederhole
+t.füllart := durchsichtig
+
+wiederhole immer
+  t.drehen(1)
+*wiederhole

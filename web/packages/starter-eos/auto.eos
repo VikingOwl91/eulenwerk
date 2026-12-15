@@ -1,0 +1,32 @@
+// Ein Auto aus mehreren Teilen. Die Gruppe fährt von links nach rechts.
+strasse:Linie
+karosserie:Rechteck
+dach:Rechteck
+rad1,rad2:Kreis
+auto:Gruppe
+
+strasse.endPunkteSetzen(-200,-20,200,-20)
+strasse.linienstärke := 3
+
+karosserie.eckenSetzen(-40,10,40,-10)
+karosserie.füllfarbe := #2a6fdb
+dach.eckenSetzen(-22,28,18,10)
+dach.füllfarbe := hellblau
+
+rad1.radius := 9
+rad1.mittelpunktSetzen(-24,-10)
+rad1.füllfarbe := schwarz
+rad2.radius := 9
+rad2.mittelpunktSetzen(24,-10)
+rad2.füllfarbe := schwarz
+
+auto.schlucke(karosserie)
+auto.schlucke(dach)
+auto.schlucke(rad1)
+auto.schlucke(rad2)
+
+auto.verschieben(-150,0)
+wiederhole 300 mal
+  auto.verschieben(1,0)
+*wiederhole
+fenster.name := 'Fertig gefahren'

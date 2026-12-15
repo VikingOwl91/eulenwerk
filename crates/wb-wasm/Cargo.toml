@@ -1,0 +1,12 @@
+[package]
+name = "wb-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wb-core = { path = "../wb-core" }
+wb-registry = { path = "../wb-registry" }

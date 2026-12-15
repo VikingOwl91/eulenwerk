@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eulenwerk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Zum Inhalt springen</a>
+
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <a href="#/" class="brand-link">Eulenwerk</a>
+      <span class="tag">GPLv3+</span>
+    </div>
+
+    <div id="workspace-controls" class="ws-controls" hidden>
+      <a href="#/" class="button" id="back-home">Startseite</a>
+      <button id="project-title-btn" type="button" class="title-btn" title="Projekt umbenennen"></button>
+
+      <div class="group">
+        <label for="provider">Sprache</label>
+        <select id="provider"></select>
+      </div>
+
+      <div class="group" role="group" aria-label="Ausführung">
+        <button id="run" type="button" class="primary">Start</button>
+        <button id="step" type="button">Schritt</button>
+        <button id="reset" type="button">Zurücksetzen</button>
+      </div>
+
+      <div class="group">
+        <label for="speed">Tempo</label>
+        <input id="speed" type="range" min="0" max="9" value="4" aria-describedby="speed-out">
+        <output id="speed-out" for="speed">3 Schritte / Bild</output>
+      </div>
+
+      <button id="export-eos" type="button">Als .eos speichern</button>
+    </div>
+
+    <div class="group theme-group">
+      <label for="theme-select">Design</label>
+      <select id="theme-select" aria-label="Farbschema wählen">
+        <option value="system">System</option>
+        <option value="light">Hell</option>
+        <option value="dark">Dunkel</option>
+      </select>
+    </div>
+  </header>
+
+  <p id="status" class="statusline" role="status" aria-live="polite">Lade Eulenwerk ...</p>
+
+  <div id="main-content">
+    <section id="view-home" class="home" hidden aria-label="Startseite"></section>
+
+    <main id="view-workspace" class="layout" hidden>
+      <section class="pane editor-pane" aria-labelledby="editor-h">
+        <h2 id="editor-h">Programm</h2>
+        <div class="editor-wrap">
+          <div id="gutter" class="gutter" aria-hidden="true"></div>
+          <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+            aria-describedby="editor-hint" aria-autocomplete="list"></textarea>
+          <ul id="ac-popup" class="ac-popup" role="listbox" aria-label="Vorschläge" hidden></ul>
+        </div>
+        <p id="editor-hint" class="hint">Strg+Enter startet, Strg+Leertaste vervollständigt. Esc und Tab verlässt den Editor.</p>
+        <h3 id="diag-h">Meldungen</h3>
+        <ul id="diagnostics" class="diagnostics" aria-labelledby="diag-h"></ul>
+      </section>
+
+      <section class="pane canvas-pane" aria-labelledby="canvas-h">
+        <h2 id="canvas-h">Zeichenfenster</h2>
+        <div class="canvas-tools" role="group" aria-label="Ansicht">
+          <button id="zoom-out" type="button" aria-label="Verkleinern">−</button>
+          <button id="zoom-in" type="button" aria-label="Vergrößern">+</button>
+          <button id="zoom-reset" type="button">Ansicht zurücksetzen</button>
+          <span id="counter" class="counter">Schritte: 0</span>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas" tabindex="0" role="img"
+            aria-label="Zeichenfenster. Pfeiltasten verschieben, Plus und Minus zoomen, Null setzt zurück."></canvas>
+        </div>
+      </section>
+
+      <aside class="pane side-pane" aria-label="Hilfe und Objekte">
+        <div class="tabs" role="tablist" aria-label="Seitenleiste">
+          <button id="tab-objects" role="tab" aria-selected="true" aria-controls="panel-objects" type="button">Objekte</button>
+          <button id="tab-catalog" role="tab" aria-selected="false" aria-controls="panel-catalog" tabindex="-1" type="button">Katalog</button>
+          <button id="tab-docs" role="tab" aria-selected="false" aria-controls="panel-docs" tabindex="-1" type="button">Sprachdoku</button>
+        </div>
+        <div id="panel-objects" role="tabpanel" aria-labelledby="tab-objects" class="panel" tabindex="0"></div>
+        <div id="panel-catalog" role="tabpanel" aria-labelledby="tab-catalog" class="panel" tabindex="0" hidden></div>
+        <div id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" class="panel" tabindex="0" hidden></div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
