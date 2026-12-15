@@ -45,26 +45,21 @@ function renderAbout(root) {
 function renderImpressum(root) {
   root.appendChild(
     card('Impressum', (c) => {
-      c.appendChild(
-        para(
-          'Hinweis: Die folgenden Platzhalter müssen vor einer öffentlichen Bereitstellung durch den Betreiber ausgefüllt und rechtlich geprüft werden.'
-        )
-      );
       const pre = document.createElement('pre');
       pre.className = 'legal-block';
       pre.textContent = [
         'Angaben gemäß § 5 DDG:',
         '',
-        '[Vor- und Nachname / Einrichtung]',
-        '[Straße und Hausnummer]',
-        '[PLZ Ort]',
-        '[Land]',
+        'Christian Nachtigall',
+        'Karwendelstr. 21',
+        '82061 Neuried',
+        'Germany',
         '',
         'Kontakt:',
-        'E-Mail: [kontakt@beispiel.de]',
+        'E-Mail: contact@nachtigall.dev',
         '',
         'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:',
-        '[Vor- und Nachname, Anschrift wie oben]',
+        'Christian Nachtigall, Anschrift wie oben',
       ].join('\n');
       c.appendChild(pre);
     })
@@ -76,17 +71,27 @@ function renderDatenschutz(root) {
     card('Datenschutzhinweise', (c) => {
       c.appendChild(
         para(
-          'Eulenwerk verarbeitet Programme ausschließlich lokal in deinem Browser (WebAssembly). Es gibt keine Benutzerkonten, keine Analyse-Dienste, keine Tracking-Cookies und keine Übermittlung von Quellcode an einen Server.'
+          'Verantwortlicher: Christian Nachtigall, Karwendelstr. 21, 82061 Neuried, Germany, E-Mail: contact@nachtigall.dev.'
         )
       );
       c.appendChild(
         para(
-          'Lokale Speicherung im Browser: Deine angelegten Projekte werden lokal in IndexedDB (Datenbank "eulenwerk-db", mit localStorage-Fallback) gespeichert. Die gewählte Design-Einstellung (System, Hell, Dunkel) liegt im localStorage unter "eulenwerk.theme". Du kannst beides jederzeit über die Projektliste oder die Browser-Einstellungen löschen.'
+          'Verarbeitung im Browser: Eulenwerk führt Programme ausschließlich lokal in deinem Browser (WebAssembly) aus. Es gibt keine Benutzerkonten, keine Analyse-Dienste, keine Tracking-Cookies und keine Übermittlung von Quellcode an den Server.'
         )
       );
       c.appendChild(
         para(
-          'Hosting-Hinweis (vor Veröffentlichung prüfen): Beim Aufruf über einen öffentlichen Webserver oder Hosting-Anbieter (z. B. GitHub Pages) verarbeitet der jeweilige Hoster technisch notwendige Server-Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt, angeforderte Datei). Angaben zum Verantwortlichen und zum Hoster müssen vor einem öffentlichen Deployment ergänzt werden.'
+          'Lokale Speicherung: Deine angelegten Projekte werden lokal im Browser in IndexedDB (Datenbank "eulenwerk-db", mit localStorage-Fallback) gespeichert. Die Design-Einstellung (System, Hell, Dunkel) liegt im localStorage unter "eulenwerk.theme". Beides kannst du jederzeit über die Projektliste oder deine Browser-Einstellungen löschen.'
+        )
+      );
+      c.appendChild(
+        para(
+          'Hosting & Server-Logfiles: Die Anwendung wird unter eulenwerk.nachtigall.dev auf einem VPS bei itsh.dev betrieben. Beim Aufruf der Seite werden technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt, angeforderte Datei, User-Agent) in Server-Protokollen verarbeitet, um Auslieferung und Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).'
+        )
+      );
+      c.appendChild(
+        para(
+          'Deine Rechte: Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde.'
         )
       );
     })
@@ -113,7 +118,7 @@ export function createInfoView(rootEl, { setStatus }) {
         setStatus('Über Eulenwerk.');
       } else if (page === 'impressum') {
         renderImpressum(wrap);
-        setStatus('Impressum (Platzhalter vor Veröffentlichung ausfüllen).');
+        setStatus('Impressum.');
       } else {
         renderDatenschutz(wrap);
         setStatus('Datenschutzhinweise.');

@@ -58,9 +58,18 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
   font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2, h3, h4 { margin: 0; line-height: 1.25; }
@@ -181,6 +190,7 @@ output { font-size: 0.85rem; color: var(--muted); min-width: 12ch; }
 
 /* Startseite */
 .home {
+  width: 100%;
   max-width: 1120px;
   margin: 0 auto;
   padding: 1.25rem 1rem 2rem;
@@ -236,11 +246,11 @@ output { font-size: 0.85rem; color: var(--muted); min-width: 12ch; }
 
 /* Workspace */
 .layout {
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(290px, 1fr) minmax(320px, 1.45fr) minmax(250px, 360px);
   gap: 0.75rem;
   padding: 0.75rem;
-  min-height: calc(100vh - 105px);
 }
 .layout[hidden] { display: none; }
 
