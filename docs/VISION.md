@@ -19,5 +19,5 @@
 |---|---|---|
 | 0 | Lokale Referenz-Snapshots (`v1/`, `v2/`, nicht im Git-Repo) | fertig |
 | 1 | Eulenwerk-Kern (`wb-*`), EOS-Provider (`eos1`/`eos2`/`eos3`), Startseite, Project-CRUD, URL-Routing, Theme, Live-Linting & Vervollständigung, Sprachdoku | dieses Repo |
-| 2 | Time-Travel-Debugger, Klassendiagramme & Struktogramme aus dem AST, Offline-PWA | offen |
+| 2 | Time-Travel-Debugger, Klassendiagramme & Struktogramme aus dem AST, visueller Formen-Katalog (wie EOS 2) zum Einfuegen von Objekten/Vorlagen, Barrierefreiheit fuer stark Sehbehinderte & Blinde ([ACCESSIBILITY.md](ACCESSIBILITY.md)), Offline-PWA | offen |
 | 3 | Weitere Provider (z. B. Gitterwelt / Roboter im Stil von Robot Karol) | offen |
